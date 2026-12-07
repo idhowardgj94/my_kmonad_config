@@ -61,22 +61,86 @@
 
 
 (deflayer qwerty
-  _    _    _    _    _    _    _    _    _    _    _    _    _              _    @dvo_    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    _    @qls_
   _    1    2    3    4    5    6    7    8    9    0    -    =    _         _    _    _    _    _    _    _
   _    q    w    e    r    t    y    u    i    o    p    [    ]    _         _    _    _    _    _    _    _
   @caps-lctrl    a    s    d    f    g    h    j    k    l    ;    '         _                        _    _    _
   _    z    x    c    v    b    n    m    ,    .    /    _                        _         _    _    _    _
-  _    _    _              _                   _    _    _    _              _    _    _    _    _
+  _    @win-q _            _                   _    _    _    _              _    _    _    _    _
 )
 
 (deflayer dvorak
-  _    _    _    _    _    _    _    _    _    _    _    _    _              _    @qwe_    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    _    @dls_
   _    1    2    3    4    5    6    7    8    9    0    [    ]    _         _    _    _    _    _    _    _
   _    '    ,    .    p    y    f    g    c    r    l    /    =    _         _    _    _    _    _    _    _
   @caps-lctrl    a    o    e    u    i    d    h    t    n    s    -         _                        _    _    _
   _    ;    q    j    k    x    b    m    w    v    z    _                        _         _    _    _    _
-  _    _    _              _                   _    _    _    _              _    _    _    _    _
+  _    @win-d _            _                   _    _    _    _              _    _    _    _    _
   )
+
+#| Win 按住時疊上的覆蓋層：只改 Space，其它鍵全部穿透（Win+其它鍵照常運作） |#
+(deflayer win-on-qwerty
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _         _                        _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _                        _         _    _    _    _
+  _    _    _              @to-dvo             _    _    _    _              _    _    _    _    _
+)
+
+(deflayer win-on-dvorak
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _         _                        _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _                        _         _    _    _    _
+  _    _    _              @to-qwe             _    _    _    _              _    _    _    _    _
+)
+
+#| --------------------------------------------------------------------------
+   「左 Shift 切鍵位」模式（按 Pause 開 / 關）
+
+   跟 qwerty / dvorak 一樣，只差四個鍵：
+     pause : 關掉此模式（回到一般的 qwerty / dvorak）
+     slck  : 切鍵位，但留在此模式
+     lsft  : 永遠是普通 Shift；另外快速點一下 → 額外切換 dvorak <-> qwerty
+     lmet  : Win + Space 切鍵位，但留在此模式
+  -------------------------------------------------------------------------- |#
+(deflayer qwerty-ls
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    @dls_    @qwe_
+  _    1    2    3    4    5    6    7    8    9    0    -    =    _         _    _    _    _    _    _    _
+  _    q    w    e    r    t    y    u    i    o    p    [    ]    _         _    _    _    _    _    _    _
+  @caps-lctrl    a    s    d    f    g    h    j    k    l    ;    '         _                        _    _    _
+  @sft-to-dls    z    x    c    v    b    n    m    ,    .    /    _                        _         _    _    _    _
+  _    @win-ql _           _                   _    _    _    _              _    _    _    _    _
+)
+
+(deflayer dvorak-ls
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    @qls_    @dvo_
+  _    1    2    3    4    5    6    7    8    9    0    [    ]    _         _    _    _    _    _    _    _
+  _    '    ,    .    p    y    f    g    c    r    l    /    =    _         _    _    _    _    _    _    _
+  @caps-lctrl    a    o    e    u    i    d    h    t    n    s    -         _                        _    _    _
+  @sft-to-qls    ;    q    j    k    x    b    m    w    v    z    _                        _         _    _    _    _
+  _    @win-dl _           _                   _    _    _    _              _    _    _    _    _
+)
+
+(deflayer win-on-qwerty-ls
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _         _                        _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _                        _         _    _    _    _
+  _    _    _              @to-dls             _    _    _    _              _    _    _    _    _
+)
+
+(deflayer win-on-dvorak-ls
+  _    _    _    _    _    _    _    _    _    _    _    _    _              _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _    _    _         _    _    _    _    _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _         _                        _    _    _
+  _    _    _    _    _    _    _    _    _    _    _    _                        _         _    _    _    _
+  _    _    _              @to-qls             _    _    _    _              _    _    _    _    _
+)
 
 #|
 (deflayer base
@@ -180,11 +244,28 @@
   -------------------------------------------------------------------------- |#
 
 (defalias
-
   ;; Switch Layers
   ;; see also (layer-delay n x) (layer-next x)
   dvo_ (layer-switch dvorak)
   qwe_ (layer-switch qwerty)
+
+  win-q (around lmet (layer-toggle win-on-qwerty))
+  win-d (around lmet (layer-toggle win-on-dvorak))
+  ;; 覆蓋層裡的 Space：切換底層鍵位。
+  ;; 順便送一個無害的 f24，避免放開 Win 時被系統當成「單按 Win」而開啟選單/Overview
+  to-dvo (tap-macro f24 @dvo_)
+  to-qwe (tap-macro f24 @qwe_)
+
+  ;; 「左 Shift 切鍵位」模式的版本（-ls = lshift-switch）
+  qls_ (layer-switch qwerty-ls)
+  dls_ (layer-switch dvorak-ls)
+  sft-to-dls (around lsft (tap-hold-next 200 @dls_ XX))
+  sft-to-qls (around lsft (tap-hold-next 200 @qls_ XX))
+  ;; Win + Space（模式中）
+  win-ql (around lmet (layer-toggle win-on-qwerty-ls))
+  win-dl (around lmet (layer-toggle win-on-dvorak-ls))
+  to-dls (tap-macro f24 @dls_)
+  to-qls (tap-macro f24 @qls_)
 )
 (defalias
   caps-lctrl (tap-hold-next 500 caps lctrl))
